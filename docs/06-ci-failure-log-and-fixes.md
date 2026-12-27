@@ -10,13 +10,14 @@ Commit convention: description + `Credit: gaon4kr`.
 | 1 | `remine-s` @ `120a7d62` | fail | clang 11 rejects MTK's `-Wno-pointer-to-enum-cast` / `-Wno-unaligned-access`; `-Werror,-Wunknown-warning-option` fatal | `49fd07b0`: `KCFLAGS="-Wno-unknown-warning-option"` |
 | 2 (`52040254952`) | `remine-s` @ `49fd07b0` | in progress | first full compile (slow, like Horizon) | — |
 
-## remine-vendor (Build Vendor)
+## remine-vendor (Build Vendor Zip)
 
 | Run | Commit | Result | Cause | Fix |
 |---|---|---|---|---|
 | 1 (`52038153841`) | `a190867a`/`89e4e55c` | fail | `setfattr security.selinux` EPERM (non-root) | `460a75dc`: sudo labeling + sudo mkfs + chown |
 | 2 (`52039290800`) | `460a75dc` | fail | `mkfs.erofs: invalid option -- 'b'` (erofs-utils 1.4) | `4c8802c8`: drop `-b`, add blkszbits==12 guard |
-| 3 (`52040101334`) | `4c8802c8` | fail at zip | relative `$OUT` unresolvable after `cd "$ZIPDIR"`; image OK (275472384 B) | absolutize `OUT` — **push pending re-approval** |
+| 3 (`52044028684`) | `4c8802c8` | fail at zip | relative `$OUT` unresolvable after `cd "$ZIPDIR"`; image OK (275472384 B); zip upload skipped (`if: success()`) so only `vendor-image` uploaded | `52e5f330`: absolutize `OUT` |
+| 4 (`52045413728`) | `52e5f330` | running | re-run after zip cwd fix | — |
 
 ## horizon-kernel (historical, 4.9)
 
