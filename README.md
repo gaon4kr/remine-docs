@@ -9,10 +9,13 @@ Make **cereus** (Redmi 6 / MediaTek MT6765) run **LineageOS 24.0 (Android 17)** 
 ## Status (work in progress)
 
 - Not guaranteed to boot yet. Treat every flash as experimental; back up first.
-- `remine-kernel` @ `remine-s`: first full compile in progress (slow, same as Horizon's
-  first build). CI flag mismatch already fixed.
-- `remine-vendor` @ `lineage-24.0`: erofs `vendor.img` builds correctly (labels, 4 KiB
-  block, size all verified). Flashable-zip packaging fix diagnosed, pending re-push.
+- `remine-kernel` @ `remine-s`: run 2 (`52040254952`) compile step failed and the
+  runner died before the failure steps ran; the run is orphaned `in_progress`
+  with no log archive. Cause undiagnosed; see
+  [`docs/06`](docs/06-ci-failure-log-and-fixes.md).
+- `remine-vendor` @ `lineage-24.0`: **green** — run 4 (`52045413728`) produced
+  `RemineVendor-flashable.zip` (labels, 4 KiB block, size all verified;
+  [`docs/04`](docs/04-vendor-erofs-and-flashable-zip.md)).
 
 ## Correction (kept from the original note)
 
@@ -39,6 +42,7 @@ version. See [`docs/05-treble-compatibility-and-branch-sets.md`](docs/05-treble-
 5. [Treble compatibility & branch sets](docs/05-treble-compatibility-and-branch-sets.md)
 6. [CI failure log & fixes](docs/06-ci-failure-log-and-fixes.md)
 7. [Flash test & rollback plan](docs/07-flash-test-and-rollback.md)
+8. [GSI setup: resize system by repartitioning](docs/08-gsi-setup.md)
 
 ## Ground rules used throughout
 
