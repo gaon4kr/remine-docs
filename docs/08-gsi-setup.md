@@ -1,4 +1,4 @@
-# gsi setup
+# GSI Setup
 
 Resizing the **system** partition on cereus so a modern GSI fits, by taking the
 space from **userdata** (the 32 GB / 64 GB storage partition). Summary of
@@ -195,6 +195,10 @@ Recreate every deleted partition with the **original** Start/End/size/name/flag
 from the saved table (same `mkpart`/`name`/`set` procedure, Step 5 arithmetic
 with `T = Os`), then Format Data again. The article confirms non-Samsung
 devices have no PIT-style one-shot revert; the saved table is the restore path.
+
+## Rollback - Easy Scary
+Erase all + format all then flash using SP Flash Tool 
+! NOT RECOMMENDED, IMEI COULD BE GONE !
 
 ## Sources (verified 2026-12-27)
 
