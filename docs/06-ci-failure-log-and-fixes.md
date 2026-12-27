@@ -1,0 +1,37 @@
+# 06 — CI failure log & fixes
+
+Every failure below was read from the actual job log, diagnosed, fixed minimally, and re-run.
+Commit convention: description + `Credit: gaon4kr`.
+
+## remine-kernel (Build Kernel)
+
+| Run | Branch/commit | Result | Cause | Fix |
+|---|---|---|---|---|
+| 1 | `remine-s` @ `120a7d62` | fail | clang 11 rejects MTK's `-Wno-pointer-to-enum-cast` / `-Wno-unaligned-access`; `-Werror,-Wunknown-warning-option` fatal | `49fd07b0`: `KCFLAGS="-Wno-unknown-warning-option"` |
+| 2 (`52040254952`) | `remine-s` @ `49fd07b0` | in progress | first full compile (slow, like Horizon) | — |
+
+## remine-vendor (Build Vendor)
+
+| Run | Commit | Result | Cause | Fix |
+|---|---|---|---|---|
+| 1 (`52038153841`) | `a190867a`/`89e4e55c` | fail | `setfattr security.selinux` EPERM (non-root) | `460a75dc`: sudo labeling + sudo mkfs + chown |
+| 2 (`52039290800`) | `460a75dc` | fail | `mkfs.erofs: invalid option -- 'b'` (erofs-utils 1.4) | `4c8802c8`: drop `-b`, add blkszbits==12 guard |
+| 3 (`52040101334`) | `4c8802c8` | fail at zip | relative `$OUT` unresolvable after `cd "$ZIPDIR"`; image OK (275472384 B) | absolutize `OUT` — **push pending re-approval** |
+
+## horizon-kernel (historical, 4.9)
+
+| Commit | Change |
+|---|---|
+| `e994a892` | restore 8 ABI-affecting configs → WiFi/BT/mic fixed |
+| `b903691d` | `IDLE_BALANCE_ENHANCEMENT` typo fix |
+| `37f04fcd` | `MTK_SCHED_TRACERS` off → vmlinux multiple-definition link fix |
+| `e88c240c` | schedutil up=0 / down=20000 |
+| `17ae8d5f` | `vm_swappiness=100` |
+
+## Toolchain / environment facts verified
+
+- erofs-utils 1.4 (jammy): no `-b`; default block = host page size 4096; superblock
+  `blkszbits` at offset 1036 must be 12. Confirmed by extracting the official
+  `erofs-utils_1.4-1_amd64.deb` and running mkfs/fsck locally.
+- clang-r383902 = clang 11; mirror `crdroidandroid/...clang-6443078` branch `10.0`.
+- SELinux xattrs (`security.selinux`) require root → `sudo` in CI.
