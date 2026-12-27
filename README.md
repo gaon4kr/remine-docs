@@ -19,7 +19,7 @@ Make **cereus** (Redmi 6 / MediaTek MT6765) run **LineageOS 24.0 (Android 17)** 
 
 ## Correction (kept from the original note)
 
-The original README claimed this would "only boot Android 17". **That was wrong.**
+I included the original README claiming this would "only boot Android 17". **That was wrong.**
 Treble decouples system from vendor: a *newer* system can run on an *older*
 vendor + kernel. The real gate is the **kernel ↔ vendor module ABI**, not the Android
 version. See [`docs/05-treble-compatibility-and-branch-sets.md`](docs/05-treble-compatibility-and-branch-sets.md).
