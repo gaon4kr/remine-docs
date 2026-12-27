@@ -34,7 +34,9 @@ This `.sh` is the **CI packager (source code)**, not the flashable artifact. It 
 - **`RemineVendor-flashable.zip`** — the recovery-flashable artifact (TWRP/OrangeFox).
   Inside it there *is* a shell script, `META-INF/com/google/android/update-binary`; that is
   normal — recovery executes it to `dd` the image. You flash the **.zip**, never the `.sh`.
-- `vendor.img` — the raw erofs block image (also uploaded as the `vendor-image` artifact).
+  Produced by run `52045413728`: inner zip 108,429,414 B; GitHub artifact
+  `RemineVendor-flashable` 107,884,577 B.
+- `vendor.img` — the raw erofs block image (275,472,384 B; artifact `vendor-image`).
   Flashable only by `dd`/fastboot, not by recovery zip on its own.
 - `scripts/build-vendor-zip.sh` — the packager source in the repo. Not flashable.
 
@@ -52,7 +54,7 @@ This `.sh` is the **CI packager (source code)**, not the flashable artifact. It 
    workflow's zip upload (`if: success()`) was skipped and only `vendor-image`
    (`if: always()`) was uploaded — hence **no .zip artifact on run 3**.
    **Fix `52e5f330`:** absolutize right after `mkdir -p "$OUT"`:
-   `OUT="$(cd "$OUT" && pwd)"`. Vendor run `52045413728` re-triggered on push.
+   `OUT="$(cd "$OUT" && pwd)"`. Run `52045413728` then **succeeded** and uploaded the zip.
 
 ## Local verification assets
 
