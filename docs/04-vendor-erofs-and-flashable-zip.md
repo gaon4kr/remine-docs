@@ -14,7 +14,8 @@ Device tree `BoardConfig.mk` (`lineage-24.0`):
 
 ## Packager: `scripts/build-vendor-zip.sh`
 
-Steps (current logic):
+This `.sh` is the **CI packager (source code)**, not the flashable artifact. It builds
+`vendor.img` and then wraps it into `RemineVendor-flashable.zip`. Steps:
 1. Stage blobs: `cp -a` vendor `proprietary/vendor` into a staging root.
 2. Permissions: dirs 755, files 644, ELF + `*.sh` 755.
 3. **SELinux labels (needs root):** `sudo python3` labeling pass — catch-all
@@ -28,6 +29,15 @@ Steps (current logic):
 8. Build zip: shell `update-binary` (`dd` to `by-name/vendor`, size-guarded) +
    `updater-script`; `( cd "$ZIPDIR" && zip -q -r "$OUT/RemineVendor-flashable.zip" . )`.
 
+## What you actually flash
+
+- **`RemineVendor-flashable.zip`** — the recovery-flashable artifact (TWRP/OrangeFox).
+  Inside it there *is* a shell script, `META-INF/com/google/android/update-binary`; that is
+  normal — recovery executes it to `dd` the image. You flash the **.zip**, never the `.sh`.
+- `vendor.img` — the raw erofs block image (also uploaded as the `vendor-image` artifact).
+  Flashable only by `dd`/fastboot, not by recovery zip on its own.
+- `scripts/build-vendor-zip.sh` — the packager source in the repo. Not flashable.
+
 ## CI failures & fixes (chronological)
 
 1. **`setfattr security.selinux` EPERM** (non-root runner) → moved labeling + `mkfs.erofs`
@@ -38,10 +48,11 @@ Steps (current logic):
    Fix: drop `-b`, add the `blkszbits == 12` guard. Commit `4c8802c8`.
 3. **`zip error: Could not create output file (out/RemineVendor-flashable.zip)` exit 15** —
    the zip step `cd`s into `$ZIPDIR`, so a **relative `$OUT`** no longer resolves.
-   Image itself was fine (275472384 bytes, labels OK).
-   **Fix (diagnosed, push pending):** absolutize right after `mkdir -p "$OUT"`:
-   `OUT="$(cd "$OUT" && pwd)"`.
-   Status: the push of this fix was interrupted; it has **not** landed yet. Awaiting re-approval.
+   Image itself was fine (275472384 bytes, labels OK). Because the build step failed, the
+   workflow's zip upload (`if: success()`) was skipped and only `vendor-image`
+   (`if: always()`) was uploaded — hence **no .zip artifact on run 3**.
+   **Fix `52e5f330`:** absolutize right after `mkdir -p "$OUT"`:
+   `OUT="$(cd "$OUT" && pwd)"`. Vendor run `52045413728` re-triggered on push.
 
 ## Local verification assets
 
