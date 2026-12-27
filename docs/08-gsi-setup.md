@@ -189,6 +189,12 @@ flag in our vendor image (doc 04).
 Vendor is untouched by all of this: the remine-vendor zip and its
 805306368-byte size guard (doc 04) remain valid after repartitioning.
 
+
+## Flash the GSI - TWRP Way
+- Flash the needed Vendor
+- Flash the needed Kernel
+- Flash the GSI system.img to system partition
+  
 ## Rollback
 
 Recreate every deleted partition with the **original** Start/End/size/name/flag
