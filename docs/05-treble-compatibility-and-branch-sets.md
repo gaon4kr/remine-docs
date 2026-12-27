@@ -14,8 +14,8 @@ system can run on an older vendor.
 
 ## On-device evidence
 
-The user booted an **Android 14 GSI** on the **Android 10 (ALPS 0.6) vendor + Horizon 4.9
-kernel**. That is direct proof of newer-system-on-older-vendor working on this exact device.
+I have booted an **Android 14 GSI** on the **Android 10 (ALPS 0.6) vendor + Horizon 4.9
+kernel**. That is a proof that the GSI works on this exact device.
 
 ## Version mapping (verified)
 
