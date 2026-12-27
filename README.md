@@ -9,9 +9,9 @@ Make **cereus** (Redmi 6 / MediaTek MT6765) run **LineageOS 24.0 (Android 17)** 
 ## Status (work in progress)
 
 - Not guaranteed to boot yet. Treat every flash as experimental; back up first.
-- `remine-kernel` @ `remine-s`: run 2 (`52040254952`) compile step failed and the
-  runner died before the failure steps ran; the run is orphaned `in_progress`
-  with no log archive. Cause undiagnosed; see
+- `remine-kernel` @ `remine-s`: run 3 (`52050187344`, `bcaa0103`) compiling with
+  runner disk headroom, resource telemetry and a 120-minute job timeout. Run 2
+  finalized `failure` with unrecoverable logs; see
   [`docs/06`](docs/06-ci-failure-log-and-fixes.md).
 - `remine-vendor` @ `lineage-24.0`: **green** — run 4 (`52045413728`) produced
   `RemineVendor-flashable.zip` (labels, 4 KiB block, size all verified;
