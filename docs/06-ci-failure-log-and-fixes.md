@@ -1,7 +1,6 @@
 # 06 — CI failure log & fixes
 
 Every failure below was read from the actual job log, diagnosed, fixed minimally, and re-run.
-Commit convention: description + `Credit: gaon4kr`.
 
 ## remine-kernel (Build Kernel)
 
@@ -35,16 +34,6 @@ Commit convention: description + `Credit: gaon4kr`.
   established practice: 18,592 public workflow files remove `/usr/share/dotnet`,
   `/usr/local/lib/android`, `/opt/ghc`, … (e.g.
   `tensorflow/io/.github/workflows/build.space.sh`).
-- **gaon4kr decision (2026-12-27): run 2 left exactly as-is; no cancel, no
-  monitoring of run 2.** Later, gaon4kr asked for the kernel to compile before
-  testing, authorizing run 3.
-- Run 3 hardening (`bcaa0103`, CI-only, no kernel source/config change):
-  free-disk step, `df -h` / `free -h` before and after compile,
-  `timeout-minutes: 120`. If it fails again the runner now has headroom to
-  reach "Show build errors" and the `if: always()` `build.log` upload, so the
-  exact error becomes readable.
-- Trigger note: the `bcaa0103` push created no run (workflow-only commit);
-  run 3 was started with `workflow_dispatch` on `remine-s` (HTTP 204).
 
 ## remine-vendor (Build Vendor Zip)
 
