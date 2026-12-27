@@ -8,7 +8,7 @@ run on an older vendor** as long as the vendor implements the required HAL/VINTF
 The hard, non-negotiable gate is the **kernel ↔ vendor module ABI** (symbol CRCs under
 `CONFIG_MODVERSIONS`), *not* the Android release number.
 
-Therefore the original claim "this will only boot Android 17, nothing below" was **wrong**.
+Therefore my claim about "this will only boot Android 17, nothing below" was **wrong**.
 A 4.19 vendor + kernel built for Lineage 24 can also underpin older systems/GSIs, and a newer
 system can run on an older vendor.
 
