@@ -43,9 +43,3 @@ version. See [`docs/05-treble-compatibility-and-branch-sets.md`](docs/05-treble-
 6. [CI failure log & fixes](docs/06-ci-failure-log-and-fixes.md)
 7. [Flash test & rollback plan](docs/07-flash-test-and-rollback.md)
 8. [GSI setup: resize system by repartitioning](docs/08-gsi-setup.md)
-
-## Ground rules used throughout
-
-- Verify against real sources (kernel.org, source.android.com, upstream GitHub) before claiming.
-- Commit convention: description of the change + `Credit: gaon4kr`. No co-author trailers.
-- Every CI failure is diagnosed from its log, fixed minimally, and re-run — never guessed.
