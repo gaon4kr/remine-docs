@@ -32,13 +32,6 @@ kernel**. That is direct proof of newer-system-on-older-vendor working on this e
 - `remine-vendor@lineage-19.1` — ext4, `certus_defconfig`, `kernel/xiaomi/mt6765` (4.9).
 - `remine-kernel@remine-s` — 4.19.325 + Horizon tunes (working branch).
 
-## Open question (dropped for now)
-
-The exact 4.9 kernel repo/branch used by Lineage 19.1 was not located with certainty. Since
-the 4.19 path is the goal and Treble makes the Android-version gate a non-issue, the
-"find the 19.1 4.9 kernel" ask was **dropped** rather than guessed. If ever needed, ask the
-user (trust his knowledge) rather than assume a repo path.
-
 ## Sources
 
 - source.android.com — Treble / shared system image (GSI) documentation.
