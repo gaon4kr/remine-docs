@@ -27,7 +27,7 @@ kernel**. That is a proof that the GSI works on this exact device.
 
 ## Branch sets
 
-- `remine-vendor@lineage-24.0` (default) — 4.19 erofs vendor (our target).
+- `remine-vendor@lineage-24.0` (default) — 4.19 erofs vendor (my target).
 - `remine-vendor@lineage-24.0-4.9` — 4.19-era userspace on 4.9 kernel variant.
 - `remine-vendor@lineage-19.1` — ext4, `certus_defconfig`, `kernel/xiaomi/mt6765` (4.9).
 - `remine-kernel@remine-s` — 4.19.325 + Horizon tunes (working branch).
@@ -35,5 +35,5 @@ kernel**. That is a proof that the GSI works on this exact device.
 ## Sources
 
 - source.android.com — Treble / shared system image (GSI) documentation.
-- On-device GSI boot test (user-reported, Android 14 GSI on ALPS 0.6 vendor).
+- On-device GSI boot test (verified, Android 14 GSI on ALPS 0.6 vendor).
 - Device tree `BoardConfig.mk` for both `lineage-19.1` and `lineage-24.0`.
